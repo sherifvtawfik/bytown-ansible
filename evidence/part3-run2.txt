@@ -1,0 +1,56 @@
+
+PLAY [Baseline for every server] ***********************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [bytown-db1-13]
+ok: [bytown-web1-13]
+ok: [bytown-web2-13]
+
+TASK [Record the seed in a file] ***********************************************
+ok: [bytown-db1-13]
+ok: [bytown-web1-13]
+ok: [bytown-web2-13]
+
+TASK [Install curl] ************************************************************
+ok: [bytown-web1-13]
+ok: [bytown-db1-13]
+ok: [bytown-web2-13]
+
+PLAY [Web servers] *************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [bytown-web2-13]
+ok: [bytown-web1-13]
+
+TASK [Install nginx] ***********************************************************
+ok: [bytown-web1-13]
+ok: [bytown-web2-13]
+
+TASK [Publish the home page from a template] ***********************************
+ok: [bytown-web1-13]
+ok: [bytown-web2-13]
+
+TASK [Make sure nginx is running] **********************************************
+ok: [bytown-web2-13]
+ok: [bytown-web1-13]
+
+TASK [Check that the page answers and shows the seed] **************************
+ok: [bytown-web2-13]
+ok: [bytown-web1-13]
+
+PLAY [Database servers] ********************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [bytown-db1-13]
+
+TASK [Install sqlite3] *********************************************************
+ok: [bytown-db1-13]
+
+TASK [Label the role of this server] *******************************************
+ok: [bytown-db1-13]
+
+PLAY RECAP *********************************************************************
+bytown-db1-13              : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+bytown-web1-13             : ok=8    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+bytown-web2-13             : ok=8    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

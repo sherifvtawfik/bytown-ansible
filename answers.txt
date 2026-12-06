@@ -1,0 +1,5 @@
+Q1: Idempotent means running the same playbook multiple times without making unnecessary changes. The second run showed changed=0 on all three servers.
+
+Q2: The containers did not have Python installed. The Ansible ping module requires Python to run on the managed servers.
+
+Q3: The handler did not run because the website template did not change, so no notification was sent to reload nginx.
