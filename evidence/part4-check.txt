@@ -2,71 +2,71 @@
 PLAY [Baseline for every server] ***********************************************
 
 TASK [Gathering Facts] *********************************************************
-ok: [bytown-db1-13]
-ok: [bytown-web1-13]
-ok: [bytown-web2-13]
+ok: [bytown-db1-10]
+ok: [bytown-web2-10]
+ok: [bytown-web1-10]
 
 TASK [Record the seed in a file] ***********************************************
-ok: [bytown-web1-13]
-ok: [bytown-web2-13]
-ok: [bytown-db1-13]
+ok: [bytown-web2-10]
+ok: [bytown-web1-10]
+ok: [bytown-db1-10]
 
 TASK [Install curl] ************************************************************
-ok: [bytown-db1-13]
-ok: [bytown-web1-13]
-ok: [bytown-web2-13]
+ok: [bytown-web1-10]
+ok: [bytown-web2-10]
+ok: [bytown-db1-10]
 
 PLAY [Web servers] *************************************************************
 
 TASK [Gathering Facts] *********************************************************
-ok: [bytown-web1-13]
-ok: [bytown-web2-13]
+ok: [bytown-web2-10]
+ok: [bytown-web1-10]
 
 TASK [Install nginx] ***********************************************************
-ok: [bytown-web1-13]
-ok: [bytown-web2-13]
+ok: [bytown-web1-10]
+ok: [bytown-web2-10]
 
 TASK [Publish the home page from a template] ***********************************
 --- before: /var/www/html/index.html
-+++ after: /home/sheri/.ansible/tmp/ansible-local-26622r5gowm55/tmpwm7_qqv5/index.html.j2
++++ after: /home/sheri/.ansible/tmp/ansible-local-33120ekw3piof/tmppqalzk70/index.html.j2
 @@ -1,4 +1,4 @@
  <h1>Bytown NetOps Web</h1>
 -<p>Site: ott-dc1</p>
 +<p>Site: ott-dc2</p>
- <p>Seed: 13</p>
- <p>Served by: bytown-web2-13 (Debian 12.15)</p>
+ <p>Seed: 10</p>
+ <p>Served by: bytown-web1-10 (Debian 12.15)</p>
 
-changed: [bytown-web2-13]
+changed: [bytown-web1-10]
 --- before: /var/www/html/index.html
-+++ after: /home/sheri/.ansible/tmp/ansible-local-26622r5gowm55/tmp88in6hg6/index.html.j2
++++ after: /home/sheri/.ansible/tmp/ansible-local-33120ekw3piof/tmpix6kzrt3/index.html.j2
 @@ -1,4 +1,4 @@
  <h1>Bytown NetOps Web</h1>
 -<p>Site: ott-dc1</p>
 +<p>Site: ott-dc2</p>
- <p>Seed: 13</p>
- <p>Served by: bytown-web1-13 (Debian 12.15)</p>
+ <p>Seed: 10</p>
+ <p>Served by: bytown-web2-10 (Debian 12.15)</p>
 
-changed: [bytown-web1-13]
+changed: [bytown-web2-10]
 
 TASK [Make sure nginx is running] **********************************************
-ok: [bytown-web1-13]
-ok: [bytown-web2-13]
+ok: [bytown-web1-10]
+ok: [bytown-web2-10]
 
 TASK [Check that the page answers and shows the seed] **************************
-skipping: [bytown-web1-13]
-skipping: [bytown-web2-13]
+skipping: [bytown-web1-10]
+skipping: [bytown-web2-10]
 
 RUNNING HANDLER [Reload nginx] *************************************************
-skipping: [bytown-web1-13]
-skipping: [bytown-web2-13]
+skipping: [bytown-web1-10]
+skipping: [bytown-web2-10]
 
 PLAY [Database servers] ********************************************************
 
 TASK [Gathering Facts] *********************************************************
-ok: [bytown-db1-13]
+ok: [bytown-db1-10]
 
 TASK [Install sqlite3] *********************************************************
-ok: [bytown-db1-13]
+ok: [bytown-db1-10]
 
 TASK [Label the role of this server] *******************************************
 --- before: /etc/bytown-role (content)
@@ -75,10 +75,10 @@ TASK [Label the role of this server] *******************************************
  role=database site=ott-dc1
 +role=database site=ott-dc2
 
-changed: [bytown-db1-13]
+changed: [bytown-db1-10]
 
 PLAY RECAP *********************************************************************
-bytown-db1-13              : ok=6    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-bytown-web1-13             : ok=7    changed=1    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
-bytown-web2-13             : ok=7    changed=1    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+bytown-db1-10              : ok=6    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+bytown-web1-10             : ok=7    changed=1    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+bytown-web2-10             : ok=7    changed=1    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
 

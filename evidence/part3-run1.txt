@@ -2,59 +2,59 @@
 PLAY [Baseline for every server] ***********************************************
 
 TASK [Gathering Facts] *********************************************************
-ok: [bytown-db1-13]
-ok: [bytown-web2-13]
-ok: [bytown-web1-13]
+ok: [bytown-web2-10]
+ok: [bytown-db1-10]
+ok: [bytown-web1-10]
 
 TASK [Record the seed in a file] ***********************************************
-changed: [bytown-web1-13]
-changed: [bytown-web2-13]
-changed: [bytown-db1-13]
+changed: [bytown-db1-10]
+changed: [bytown-web2-10]
+changed: [bytown-web1-10]
 
 TASK [Install curl] ************************************************************
-changed: [bytown-db1-13]
-changed: [bytown-web2-13]
-changed: [bytown-web1-13]
+changed: [bytown-db1-10]
+changed: [bytown-web1-10]
+changed: [bytown-web2-10]
 
 PLAY [Web servers] *************************************************************
 
 TASK [Gathering Facts] *********************************************************
-ok: [bytown-web1-13]
-ok: [bytown-web2-13]
+ok: [bytown-web2-10]
+ok: [bytown-web1-10]
 
 TASK [Install nginx] ***********************************************************
-changed: [bytown-web1-13]
-changed: [bytown-web2-13]
+changed: [bytown-web1-10]
+changed: [bytown-web2-10]
 
 TASK [Publish the home page from a template] ***********************************
-changed: [bytown-web1-13]
-changed: [bytown-web2-13]
+changed: [bytown-web2-10]
+changed: [bytown-web1-10]
 
 TASK [Make sure nginx is running] **********************************************
-changed: [bytown-web2-13]
-changed: [bytown-web1-13]
+changed: [bytown-web2-10]
+changed: [bytown-web1-10]
 
 TASK [Check that the page answers and shows the seed] **************************
-ok: [bytown-web1-13]
-ok: [bytown-web2-13]
+ok: [bytown-web1-10]
+ok: [bytown-web2-10]
 
 RUNNING HANDLER [Reload nginx] *************************************************
-changed: [bytown-web1-13]
-changed: [bytown-web2-13]
+changed: [bytown-web2-10]
+changed: [bytown-web1-10]
 
 PLAY [Database servers] ********************************************************
 
 TASK [Gathering Facts] *********************************************************
-ok: [bytown-db1-13]
+ok: [bytown-db1-10]
 
 TASK [Install sqlite3] *********************************************************
-changed: [bytown-db1-13]
+changed: [bytown-db1-10]
 
 TASK [Label the role of this server] *******************************************
-changed: [bytown-db1-13]
+changed: [bytown-db1-10]
 
 PLAY RECAP *********************************************************************
-bytown-db1-13              : ok=6    changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-bytown-web1-13             : ok=9    changed=6    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-bytown-web2-13             : ok=9    changed=6    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+bytown-db1-10              : ok=6    changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+bytown-web1-10             : ok=9    changed=6    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+bytown-web2-10             : ok=9    changed=6    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
 
